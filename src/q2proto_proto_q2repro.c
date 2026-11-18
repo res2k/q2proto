@@ -2550,7 +2550,7 @@ static q2proto_error_t q2repro_server_read(q2proto_servercontext_t *context, uin
         return q2repro_server_read_userinfo_delta(io_arg, &clc_message->userinfo_delta);
     }
 
-    return HANDLE_ERROR(client_read, io_arg, Q2P_ERR_BAD_COMMAND, "%s: bad server command %d", __func__, command);
+    return HANDLE_ERROR(server_read, io_arg, Q2P_ERR_BAD_COMMAND, "%s: bad server command %d", __func__, command);
 }
 
 static q2proto_error_t q2repro_server_read_move_delta(uintptr_t io_arg, q2proto_clc_move_delta_t *move_delta)

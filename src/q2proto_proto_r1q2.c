@@ -1447,7 +1447,7 @@ static q2proto_error_t r1q2_server_read(q2proto_servercontext_t *context, uintpt
         return r1q2_server_read_setting(io_arg, &clc_message->setting);
     }
 
-    return HANDLE_ERROR(client_read, io_arg, Q2P_ERR_BAD_COMMAND, "%s: bad server command %d", __func__, command);
+    return HANDLE_ERROR(server_read, io_arg, Q2P_ERR_BAD_COMMAND, "%s: bad server command %d", __func__, command);
 }
 
 static q2proto_error_t r1q2_server_read_move_delta(q2proto_servercontext_t *context, uintptr_t io_arg,
