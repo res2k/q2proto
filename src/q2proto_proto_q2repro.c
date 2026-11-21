@@ -153,6 +153,7 @@ q2proto_error_t q2proto_q2repro_continue_serverdata(q2proto_clientcontext_t *con
     context->client_write = q2repro_client_write;
     context->server_protocol = Q2P_PROTOCOL_Q2REPRO;
     context->protocol_version = serverdata->protocol_version;
+    context->features.setting = true;
     context->features.batch_move = true;
     context->features.userinfo_delta = true;
     context->features.clientnum = true;

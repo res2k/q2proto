@@ -126,6 +126,7 @@ q2proto_error_t q2proto_q2pro_continue_serverdata(q2proto_clientcontext_t *conte
     context->client_write = q2pro_client_write;
     context->server_protocol = Q2P_PROTOCOL_Q2PRO;
     context->protocol_version = serverdata->protocol_version;
+    context->features.setting = true;
     context->features.batch_move = true;
     context->features.userinfo_delta = true;
     context->features.upmove = true;

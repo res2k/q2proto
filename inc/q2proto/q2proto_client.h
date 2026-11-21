@@ -94,6 +94,8 @@ typedef struct q2proto_clientcontext_s q2proto_clientcontext_t;
 struct q2proto_clientcontext_s {
     /// Protocol & connection features
     struct {
+        /// Protocol supports client settings (Q2P_CLC_SETTING)
+        bool setting;
         /// Protocol supports batch moves (Q2P_CLC_BATCH_MOVE)
         bool batch_move;
         /// Protocol supports userinfo delta (Q2P_CLC_USERINFO_DELTA)
