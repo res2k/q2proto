@@ -99,13 +99,13 @@ struct q2proto_clientcontext_s {
         /// Protocol supports userinfo delta (Q2P_CLC_USERINFO_DELTA)
         bool userinfo_delta;
         /// Protocol supports usercmd upmove
-        bool has_upmove;
+        bool upmove;
         /// Protocol supports playerstate clientnum
-        bool has_clientnum;
+        bool clientnum;
         /// Protocol supports 32-bit 'solid' values
-        bool has_solid32;
+        bool solid32;
         /// Protocol sends fog data as part of playerstate
-        bool has_playerfog;
+        bool playerfog;
         /// Type of game run by the server
         q2proto_game_api_t server_game_api;
     } features;

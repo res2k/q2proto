@@ -61,7 +61,7 @@ q2proto_error_t q2proto_kex_continue_serverdata(q2proto_clientcontext_t *context
     context->client_read = kex_client_read;
     context->server_protocol = q2proto_protocol_from_netver(serverdata->protocol);
     context->protocol_version = serverdata->protocol_version;
-    context->features.has_solid32 = true;
+    context->features.solid32 = true;
     context->features.server_game_api = Q2PROTO_GAME_RERELEASE;
 
     return Q2P_ERR_SUCCESS;

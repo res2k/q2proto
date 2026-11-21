@@ -128,10 +128,10 @@ q2proto_error_t q2proto_q2pro_continue_serverdata(q2proto_clientcontext_t *conte
     context->protocol_version = serverdata->protocol_version;
     context->features.batch_move = true;
     context->features.userinfo_delta = true;
-    context->features.has_upmove = true;
-    context->features.has_clientnum = true;
-    context->features.has_solid32 = true;
-    context->features.has_playerfog = serverdata->protocol_version >= PROTOCOL_VERSION_Q2PRO_PLAYERFOG;
+    context->features.upmove = true;
+    context->features.clientnum = true;
+    context->features.solid32 = true;
+    context->features.playerfog = serverdata->protocol_version >= PROTOCOL_VERSION_Q2PRO_PLAYERFOG;
     if (serverdata->q2pro.extensions_v2)
         context->features.server_game_api = Q2PROTO_GAME_Q2PRO_EXTENDED_V2;
     else if (serverdata->q2pro.extensions)
