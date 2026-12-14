@@ -240,12 +240,12 @@ static q2proto_error_t default_client_packet_parse(q2proto_clientcontext_t *cont
 static q2proto_error_t default_client_send(q2proto_clientcontext_t *context, uintptr_t io_arg,
                                            const q2proto_clc_message_t *clc_message);
 
-q2proto_error_t q2proto_init_clientcontext(q2proto_clientcontext_t *context)
+q2proto_error_t q2proto_init_clientcontext(q2proto_clientcontext_t *context, q2proto_protocol_t protocol)
 {
     memset(context, 0, sizeof(*context));
 
     context->client_read = default_client_packet_parse;
-    context->client_write = default_client_send;
+    context->client_write = protocol == Q2P_PROTOCOL_KEX ? q2proto_kex_client_write : default_client_send;
 
     return Q2P_ERR_SUCCESS;
 }

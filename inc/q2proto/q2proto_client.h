@@ -149,9 +149,13 @@ struct q2proto_clientcontext_s {
 /**
  * Set up a context for client communications with server.
  * \param context Context structure, filled with context-specific data.
+ * \param protocol Protocol to use. Currently, this is only needed for KEX protocol servers, as this protocol
+ *   has a slightly different client command format we need to know before we get a serverdata message.
+ *   In all other cases Q2P_PROTOCOL_INVALID is fine.
  * \returns Error code
  */
-Q2PROTO_PUBLIC_API q2proto_error_t q2proto_init_clientcontext(q2proto_clientcontext_t *context);
+Q2PROTO_PUBLIC_API q2proto_error_t q2proto_init_clientcontext(q2proto_clientcontext_t *context,
+                                                              q2proto_protocol_t protocol);
 
 /**
  * Read next message from server.

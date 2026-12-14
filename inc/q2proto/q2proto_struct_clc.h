@@ -129,6 +129,8 @@ typedef struct q2proto_clc_userinfo_s {
 
 /// Client string command message
 typedef struct q2proto_clc_stringcmd_s {
+    /// 1-based local seat (KEX protocol)
+    uint8_t kex_seat;
     /// Command string
     q2proto_string_t cmd;
 } q2proto_clc_stringcmd_t;

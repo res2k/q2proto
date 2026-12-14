@@ -40,7 +40,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 void do_repro_things(void)
 {
     q2proto_clientcontext_t client_context;
-    q2proto_init_clientcontext(&client_context);
+    q2proto_init_clientcontext(&client_context, Q2P_PROTOCOL_INVALID);
 
     q2proto_server_info_t server_info = {0};
     q2proto_connect_t connect_info = {0};

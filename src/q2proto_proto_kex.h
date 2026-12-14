@@ -25,15 +25,19 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include "q2proto/q2proto.h"
 
 /**\name Quake 2 Remaster/KEX engine protocol
- * Limited to the subset needed to read demos
+ * Limited to the subset needed to read demos & act as a client
  * @{ */
-/// Client context setup (Note: Only supports reading server messages)
+/// Client context setup
 Q2PROTO_PRIVATE_API q2proto_error_t q2proto_kex_continue_serverdata(q2proto_clientcontext_t *context, uintptr_t io_arg,
                                                                     q2proto_svc_serverdata_t *serverdata);
 
 /// Server context setup (Note: Only supports writing server messages)
 Q2PROTO_PRIVATE_API q2proto_error_t q2proto_kex_init_servercontext(q2proto_servercontext_t *context,
                                                                    const q2proto_connect_t *connect_info);
+
+Q2PROTO_PRIVATE_API q2proto_error_t q2proto_kex_client_write(q2proto_clientcontext_t *context, uintptr_t io_arg,
+                                                             const q2proto_clc_message_t *clc_message);
+
 /** @} */
 
 #endif // Q2PROTO_PROTO_KEX_H_

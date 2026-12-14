@@ -1253,7 +1253,7 @@ int main(int argc, const char* argv[])
     }
 
     q2proto_clientcontext_t demo_context;
-    if (!check_q2proto_result(q2proto_init_clientcontext(&demo_context), "failed to initialize client context"))
+    if (!check_q2proto_result(q2proto_init_clientcontext(&demo_context, Q2P_PROTOCOL_INVALID), "failed to initialize client context"))
         return -4;
 
     auto *demo_file = fopen(argv[1], "rb");
