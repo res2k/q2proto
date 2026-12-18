@@ -593,6 +593,22 @@ typedef struct q2proto_svc_damage_s {
     } damage[Q2PROTO_MAX_DAMAGE_INDICATORS];
 } q2proto_svc_damage_t;
 
+/// Rerelease "waiting for players"
+typedef struct q2proto_svc_wait_players_s {
+    /// count of players being waited for
+    uint8_t count;
+} q2proto_svc_wait_players_t;
+
+/// Rerelease bot chat
+typedef struct q2proto_svc_bot_chat_s {
+    /// bot name
+    q2proto_string_t bot_name;
+    /// client index (256 indicates no particular player)
+    uint16_t client_index;
+    /// loc string
+    q2proto_string_t loc_string;
+} q2proto_svc_bot_chat_t;
+
 /// Rerelease POI
 typedef struct q2proto_svc_poi_s {
     /// poi key
@@ -692,6 +708,10 @@ typedef enum q2proto_svc_message_type_e {
     Q2P_SVC_DAMAGE,
     /// Rerelease fog
     Q2P_SVC_FOG,
+    /// Rerelease "waiting for players"
+    Q2P_SVC_WAIT_PLAYERS,
+    /// Rerelease bot chat
+    Q2P_SVC_BOT_CHAT,
     /// Rerelease POI
     Q2P_SVC_POI,
     /// Rerelease help path
@@ -754,6 +774,10 @@ typedef struct q2proto_svc_message_s {
         q2proto_svc_damage_t damage;
         /// Q2P_SVC_FOG message
         q2proto_svc_fog_t fog;
+        /// Q2P_SVC_WAIT_PLAYERS message
+        q2proto_svc_wait_players_t wait_players;
+        /// Q2P_SVC_BOT_CHAT message
+        q2proto_svc_bot_chat_t bot_chat;
         /// Q2P_SVC_POI message
         q2proto_svc_poi_t poi;
         /// Q2P_SVC_HELP_PATH message

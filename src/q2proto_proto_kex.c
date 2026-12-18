@@ -85,6 +85,8 @@ static q2proto_error_t kex_client_read_begin_configblast(q2proto_clientcontext_t
 static q2proto_error_t kex_client_read_begin_spawnbaselineblast(q2proto_clientcontext_t *context, uintptr_t io_arg,
                                                                 q2proto_svc_message_t *svc_message);
 static q2proto_error_t kex_client_read_locprint(uintptr_t io_arg, q2proto_svc_locprint_t *locprint);
+static q2proto_error_t kex_client_read_wait_players(uintptr_t io_arg, q2proto_svc_wait_players_t *wait_players);
+static q2proto_error_t kex_client_read_bot_chat(uintptr_t io_arg, q2proto_svc_bot_chat_t *bot_chat);
 
 static MAYBE_UNUSED const char *kex_server_cmd_string(int command)
 {
@@ -232,6 +234,10 @@ static q2proto_error_t kex_client_read(q2proto_clientcontext_t *context, uintptr
         svc_message->type = Q2P_SVC_MUZZLEFLASH2;
         return q2proto_q2repro_client_read_muzzleflash3(io_arg, &svc_message->muzzleflash);
 
+    case svc_download:
+        svc_message->type = Q2P_SVC_DOWNLOAD;
+        return q2proto_common_client_read_download(io_arg, &svc_message->download);
+
     case svc_frame:
         svc_message->type = Q2P_SVC_FRAME;
         return kex_client_read_frame(context, io_arg, &svc_message->frame);
@@ -266,6 +272,14 @@ static q2proto_error_t kex_client_read(q2proto_clientcontext_t *context, uintptr
     case svc_rr_fog:
         svc_message->type = Q2P_SVC_FOG;
         return q2proto_q2repro_client_read_fog(io_arg, &svc_message->fog);
+
+    case svc_rr_waitingforplayers:
+        svc_message->type = Q2P_SVC_WAIT_PLAYERS;
+        return kex_client_read_wait_players(io_arg, &svc_message->wait_players);
+
+    case svc_rr_bot_chat:
+        svc_message->type = Q2P_SVC_BOT_CHAT;
+        return kex_client_read_bot_chat(io_arg, &svc_message->bot_chat);
 
     case svc_rr_poi:
         svc_message->type = Q2P_SVC_POI;
@@ -899,6 +913,20 @@ static q2proto_error_t kex_client_read_locprint(uintptr_t io_arg, q2proto_svc_lo
         return Q2P_ERR_BAD_DATA;
     for (int i = 0; i < locprint->num_args; i++)
         READ_CHECKED(client_read, io_arg, locprint->args[i], string);
+    return Q2P_ERR_SUCCESS;
+}
+
+static q2proto_error_t kex_client_read_wait_players(uintptr_t io_arg, q2proto_svc_wait_players_t *wait_players)
+{
+    READ_CHECKED(client_read, io_arg, wait_players->count, u8);
+    return Q2P_ERR_SUCCESS;
+}
+
+static q2proto_error_t kex_client_read_bot_chat(uintptr_t io_arg, q2proto_svc_bot_chat_t *bot_chat)
+{
+    READ_CHECKED(client_read, io_arg, bot_chat->bot_name, string);
+    READ_CHECKED(client_read, io_arg, bot_chat->client_index, u16);
+    READ_CHECKED(client_read, io_arg, bot_chat->loc_string, string);
     return Q2P_ERR_SUCCESS;
 }
 
