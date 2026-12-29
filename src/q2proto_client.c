@@ -279,6 +279,10 @@ static q2proto_error_t default_client_packet_parse(q2proto_clientcontext_t *cont
         svc_message->type = Q2P_SVC_STUFFTEXT;
         q2proto_common_client_read_stufftext(io_arg, &svc_message->stufftext);
         return Q2P_ERR_SUCCESS;
+    } else if (command == svc_configstring) { // sometimes happens with KEX servers
+        svc_message->type = Q2P_SVC_CONFIGSTRING;
+        q2proto_common_client_read_configstring(io_arg, &svc_message->configstring);
+        return Q2P_ERR_SUCCESS;
     } else if (command != svc_serverdata)
         return HANDLE_ERROR(client_read, io_arg, Q2P_ERR_EXPECTED_SERVERDATA, "expected svc_serverdata, got %d",
                             command);
