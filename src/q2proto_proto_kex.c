@@ -336,15 +336,22 @@ static q2proto_error_t kex_client_next_frame_entity_delta(q2proto_clientcontext_
     if (bits & U_REMOVE) {
         frame_entity_delta->remove = true;
         // non-zero solid tracking: reset to baseline
-        q2proto_set_entity_bit(
-            context->kex_demo_edict_nonzero_solid, frame_entity_delta->newnum,
-            q2proto_get_entity_bit(context->kex_demo_baseline_nonzero_solid, frame_entity_delta->newnum));
+        bool baseline_bit;
+        CHECKED(client_read, io_arg,
+                q2proto_get_entity_bit(context->kex_demo_baseline_nonzero_solid, frame_entity_delta->newnum,
+                                       &baseline_bit));
+        CHECKED(
+            client_read, io_arg,
+            q2proto_set_entity_bit(context->kex_demo_edict_nonzero_solid, frame_entity_delta->newnum, baseline_bit));
         return Q2P_ERR_SUCCESS;
     }
 
-    return kex_client_read_entity_delta(
-        context, io_arg, bits, frame_entity_delta->newnum, &frame_entity_delta->entity_delta,
-        q2proto_get_entity_bit(context->kex_demo_edict_nonzero_solid, frame_entity_delta->newnum));
+    bool nonzero_solid_bit;
+    CHECKED(client_read, io_arg,
+            q2proto_get_entity_bit(context->kex_demo_baseline_nonzero_solid, frame_entity_delta->newnum,
+                                   &nonzero_solid_bit));
+    return kex_client_read_entity_delta(context, io_arg, bits, frame_entity_delta->newnum,
+                                        &frame_entity_delta->entity_delta, nonzero_solid_bit);
 }
 
 static q2proto_error_t kex_client_read_serverdata(q2proto_clientcontext_t *context, uintptr_t io_arg,
@@ -449,7 +456,8 @@ static q2proto_error_t kex_client_read_entity_delta(q2proto_clientcontext_t *con
     if (delta_bits_check(bits, U_SOLID, &entity_state->delta_bits, Q2P_ESD_SOLID)) {
         READ_CHECKED(client_read, io_arg, entity_state->solid, u32);
         nonzero_solid = entity_state->solid != 0;
-        q2proto_set_entity_bit(context->kex_demo_edict_nonzero_solid, entnum, nonzero_solid);
+        CHECKED(client_read, io_arg,
+                q2proto_set_entity_bit(context->kex_demo_edict_nonzero_solid, entnum, nonzero_solid));
     } else
         nonzero_solid = default_solid_nonzero;
 
@@ -573,8 +581,11 @@ static q2proto_error_t kex_client_read_baseline(q2proto_clientcontext_t *context
 
     q2proto_error_t result =
         kex_client_read_entity_delta(context, io_arg, bits, spawnbaseline->entnum, &spawnbaseline->delta_state, false);
-    bool nonzero_solid = q2proto_get_entity_bit(context->kex_demo_edict_nonzero_solid, spawnbaseline->entnum);
-    q2proto_set_entity_bit(context->kex_demo_baseline_nonzero_solid, spawnbaseline->entnum, nonzero_solid);
+    bool nonzero_solid;
+    CHECKED(client_read, io_arg,
+            q2proto_get_entity_bit(context->kex_demo_edict_nonzero_solid, spawnbaseline->entnum, &nonzero_solid));
+    CHECKED(client_read, io_arg,
+            q2proto_set_entity_bit(context->kex_demo_baseline_nonzero_solid, spawnbaseline->entnum, nonzero_solid));
     return result;
 }
 
@@ -1629,7 +1640,8 @@ static q2proto_error_t kex_server_write_entity_state_delta(q2proto_servercontext
     if (bits & U_SOLID) {
         WRITE_CHECKED(server_write, io_arg, u32, entity_state_delta->solid);
         nonzero_solid = entity_state_delta->solid != 0;
-        q2proto_set_entity_bit(context->kex_demo_edict_nonzero_solid, entnum, nonzero_solid);
+        CHECKED(server_write, io_arg,
+                q2proto_set_entity_bit(context->kex_demo_edict_nonzero_solid, entnum, nonzero_solid));
     } else
         nonzero_solid = default_solid_nonzero;
 
@@ -1731,8 +1743,10 @@ static q2proto_error_t kex_server_write_spawnbaseline_content(q2proto_servercont
     CHECKED(server_write, io_arg,
             kex_server_write_entity_state_delta(context, io_arg, spawnbaseline->entnum, &spawnbaseline->delta_state,
                                                 false));
-    bool nonzero_solid = q2proto_get_entity_bit(context->kex_demo_edict_nonzero_solid, spawnbaseline->entnum);
-    q2proto_set_entity_bit(context->kex_demo_baseline_nonzero_solid, spawnbaseline->entnum, nonzero_solid);
+    bool nonzero_solid;
+    CHECKED(server_write, io_arg, q2proto_get_entity_bit(context->kex_demo_edict_nonzero_solid, spawnbaseline->entnum, &nonzero_solid));
+    CHECKED(server_write, io_arg,
+            q2proto_set_entity_bit(context->kex_demo_baseline_nonzero_solid, spawnbaseline->entnum, nonzero_solid));
     return Q2P_ERR_SUCCESS;
 }
 
@@ -2017,9 +2031,13 @@ static q2proto_error_t kex_server_write_frame_entity_delta(q2proto_servercontext
     if (frame_entity_delta->remove) {
         q2proto_common_server_write_entity_bits(io_arg, U_REMOVE, frame_entity_delta->newnum);
         // non-zero solid tracking: reset to baseline
-        q2proto_set_entity_bit(
-            context->kex_demo_edict_nonzero_solid, frame_entity_delta->newnum,
-            q2proto_get_entity_bit(context->kex_demo_baseline_nonzero_solid, frame_entity_delta->newnum));
+        bool baseline_bit;
+        CHECKED(server_write, io_arg,
+                q2proto_get_entity_bit(context->kex_demo_baseline_nonzero_solid, frame_entity_delta->newnum,
+                                       &baseline_bit));
+        CHECKED(
+            server_write, io_arg,
+            q2proto_set_entity_bit(context->kex_demo_edict_nonzero_solid, frame_entity_delta->newnum, baseline_bit));
         return Q2P_ERR_SUCCESS;
     }
 
@@ -2030,9 +2048,11 @@ static q2proto_error_t kex_server_write_frame_entity_delta(q2proto_servercontext
         return Q2P_ERR_SUCCESS;
     }
 
-    return kex_server_write_entity_state_delta(
-        context, io_arg, frame_entity_delta->newnum, &frame_entity_delta->entity_delta,
-        q2proto_get_entity_bit(context->kex_demo_edict_nonzero_solid, frame_entity_delta->newnum));
+    bool nonzero_solid;
+    CHECKED(server_write, io_arg,
+            q2proto_get_entity_bit(context->kex_demo_edict_nonzero_solid, frame_entity_delta->newnum, &nonzero_solid));
+    return kex_server_write_entity_state_delta(context, io_arg, frame_entity_delta->newnum,
+                                               &frame_entity_delta->entity_delta, nonzero_solid);
 }
 
 #define WRITE_GAMESTATE_FUNCTION_NAME kex_server_write_gamestate_mono

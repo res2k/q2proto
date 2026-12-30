@@ -54,6 +54,8 @@ typedef enum q2proto_error_e {
     Q2P_ERR_GAMETYPE_UNSUPPORTED = -5,
     /// Destination buffer too small
     Q2P_ERR_BUFFER_TOO_SMALL = -6,
+    /// Entity number out of range
+    Q2P_ERR_ENTNUM_RANGE = -7,
 
     /// Generic q2protoio read error
     Q2P_ERR_IO_READ = -10,
