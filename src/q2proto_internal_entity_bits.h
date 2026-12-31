@@ -25,7 +25,7 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 #include "q2proto/q2proto_entity_bits.h"
 #include "q2proto_internal_defs.h"
 
-static inline bool q2proto_get_entity_bit(const q2proto_entity_bits bits, unsigned entnum, bool* bit)
+static inline q2proto_error_t q2proto_get_entity_bit(const q2proto_entity_bits bits, unsigned entnum, bool* bit)
 {
     if (entnum >= Q2PROTO_MAX_ENTITIES)
         return Q2P_ERR_ENTNUM_RANGE;
