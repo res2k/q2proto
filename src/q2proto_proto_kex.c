@@ -348,7 +348,7 @@ static q2proto_error_t kex_client_next_frame_entity_delta(q2proto_clientcontext_
 
     bool nonzero_solid_bit;
     CHECKED(client_read, io_arg,
-            q2proto_get_entity_bit(context->kex_demo_baseline_nonzero_solid, frame_entity_delta->newnum,
+            q2proto_get_entity_bit(context->kex_demo_edict_nonzero_solid, frame_entity_delta->newnum,
                                    &nonzero_solid_bit));
     return kex_client_read_entity_delta(context, io_arg, bits, frame_entity_delta->newnum,
                                         &frame_entity_delta->entity_delta, nonzero_solid_bit);
