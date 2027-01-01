@@ -39,6 +39,9 @@ typedef struct q2proto_string_s {
     size_t len;
 } q2proto_string_t;
 
+/// Helper: Allows for using q2proto string as arguments to '%.*s' format placeholders
+#define Q2PROTO_STRING_FMT(S)   (int)((S).len), (S).str
+
 /// Helper: Create a q2proto_string_t from a null-terminated string
 static inline q2proto_string_t q2proto_make_string(const char *s)
 {
