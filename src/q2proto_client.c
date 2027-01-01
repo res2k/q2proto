@@ -250,6 +250,8 @@ q2proto_error_t q2proto_init_clientcontext(q2proto_clientcontext_t *context, q2p
     return Q2P_ERR_SUCCESS;
 }
 
+bool q2proto_clientcontext_is_valid(q2proto_clientcontext_t *context) { return context->client_read != NULL; }
+
 q2proto_error_t q2proto_client_read(q2proto_clientcontext_t *context, uintptr_t io_arg,
                                     q2proto_svc_message_t *svc_message)
 {

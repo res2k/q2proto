@@ -157,6 +157,15 @@ struct q2proto_clientcontext_s {
 Q2PROTO_PUBLIC_API q2proto_error_t q2proto_init_clientcontext(q2proto_clientcontext_t *context,
                                                               q2proto_protocol_t protocol);
 
+/// Clear a client context
+static inline void q2proto_clear_clientcontext(q2proto_clientcontext_t *context)
+{
+    memset(context, 0, sizeof(*context));
+}
+
+/// Check whether a client context is valid (can be used to read messages)
+Q2PROTO_PUBLIC_API bool q2proto_clientcontext_is_valid(q2proto_clientcontext_t *context);
+
 /**
  * Read next message from server.
  * \param context Client communications context.
